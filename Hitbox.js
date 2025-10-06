@@ -4,7 +4,8 @@ class Hitbox {
         this.x = x,
         this.y = y,
         this.w = w,
-        this.h = h
+        this.h = h,
+        this.hover = false
     }
 
     Debug() {
@@ -13,5 +14,7 @@ class Hitbox {
         stroke(0)
     }
 
-    //Detect mouse click
+    Update() {
+        this.hover = (mouseX > this.x && mouseX < this.x+this.w && mouseY > this.y && mouseY < this.y+this.h)
+    }
 }
