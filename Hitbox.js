@@ -17,4 +17,11 @@ class Hitbox {
     Update() {
         this.hover = (mouseX > this.x && mouseX < this.x+this.w && mouseY > this.y && mouseY < this.y+this.h)
     }
+
+    Draw(color) {
+        if(this.hover) {
+            stroke(color)
+            strokeWeight(4)   
+        }
+    }
 }

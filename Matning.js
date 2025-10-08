@@ -12,11 +12,11 @@ class Matning {
     }
 
     Build() {
-        this.DrawLikriktare(this.x, this.y, this.hasBattery)
-        this.DrawMatningsmotstånd(this.x+40, this.y+200)
-        this.DrawDrossel(this.x+20, this.y+310)
+        this._DrawLikriktare(this.x, this.y, this.hasBattery)
+        this._DrawMatningsmotstånd(this.x+40, this.y+200)
+        this._DrawDrossel(this.x+20, this.y+310)
         line(this.x+30, this.y+300, this.x+68, this.y+300)
-        this.DrawDrossel(this.x+50, this.y+310)
+        this._DrawDrossel(this.x+50, this.y+310)
         line(this.x+30, this.y+360, this.x+60, this.y+360)
         line(this.x+45, this.y+360, this.x+45, this.y+400)
     }
@@ -35,17 +35,23 @@ class Matning {
         }
     }
 
-    DrawLikriktare(x, y, hasBattery=true, scale=1) {
+    _ResetStroke() {
+        stroke(0)
+        strokeWeight(2)
+    }
+
+    _DrawHover(hitbox_key, color) {
+        this.hitboxes[hitbox_key].Draw(color)
+    }
+
+    _DrawLikriktare(x, y, hasBattery=true, scale=1) {
         let w = 150*scale
         let h = 100*scale
 
-        if(this.hitboxes["likriktare"].hover) {
-            //fill(122, 52, 202)
-            stroke(122, 52, 202)
-            strokeWeight(4)
-        }
-        
+        //Private methods start with a "_"
+        this._DrawHover("likriktare", color(122, 52, 202))
         rect(x,y,w,h)
+        this._ResetStroke()
         strokeWeight(2)
         fill(0)
         noStroke()
@@ -60,12 +66,14 @@ class Matning {
         line(x+w-20, y+h, x+w-20, y+500)
 
         if(hasBattery) {
-            this.DrawBatteri(x+40,y+150)
+            this._DrawBatteri(x+40,y+150)
         }
     }
 
-    DrawBatteri(x, y) {
+    _DrawBatteri(x, y) {
         let padding = 18
+
+        this._DrawHover("batteri", color(122, 52, 202))
         //Vertical Lines
         for (let i = 1; i < 3; i++) {
             line(x+(i*padding)+8,y-5,x+(i*padding)+8,y+8)   
@@ -75,12 +83,16 @@ class Matning {
         line(x+padding+10,y+1,x+padding+16,y+1)
         line(x-(1*padding),y+1,x+padding,y+1)
         line(x+(2*padding)+8,y+1,x+(5*padding),y+1)
+        this._ResetStroke()
     }
 
-    DrawMatningsmotstånd(x, y, scale=1) {
+    _DrawMatningsmotstånd(x, y, scale=1) {
         let w = 10*scale
         let h = 80*scale
+
+        this._DrawHover("motstånd", color(122, 52, 202))
         rect(x, y, w, h)
+        this._ResetStroke()
 
         fill(0)
         triangle(x-8, y+(h/2)-5, x, y+(h/2), x-8, y+(h/2)+5)
@@ -94,13 +106,15 @@ class Matning {
         line(x+w+18, y+(h/5), x+w+18, y+h+20)
     }
 
-    DrawDrossel(x, y, scale=1) {
+    _DrawDrossel(x, y, scale=1) {
         let w = 20*scale
         let h = 40*scale
 
+        this._DrawHover("drosslar", color(122, 52, 202))
         fill(0)
         rect(x, y, w, h)
         fill(255)
+        this._ResetStroke()
 
         line(x+(w/2),y-10,x+(w/2),y+h+10)
     }
