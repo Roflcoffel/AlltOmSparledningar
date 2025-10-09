@@ -15,7 +15,7 @@ function setup() {
 }
 
 function draw() {
-    background(222,222,222)
+    background(250,250,250)
 
     strokeWeight(2)
 
@@ -28,11 +28,15 @@ function draw() {
     upptag.DetectHitbox()
 }
 
+function mouseClicked() {
+    matning.ShowInfo()
+}
+
 // Räl och isolering
 function rails(x, y) {
     strokeWeight(4)
-    line(x, y, x+width, y)
-    line(x, y+100, x+width, y+100)
+    line(x, height/2+140, x+width, height/2+140)
+    line(x, height/2+240, x+width, height/2+240)
     strokeWeight(2)
 
     //Isolering

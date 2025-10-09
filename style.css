@@ -1,0 +1,9 @@
+
+#likriktare-modal {
+    top: 10px;
+    left: 10px;
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background-color: red;
+}

@@ -6,8 +6,8 @@ class Matning {
         this.hitboxes = {
             likriktare: new Hitbox("likriktare", this.x-1, this.y-1, 152, 102),
             batteri: new Hitbox("batteri", this.x+50, this.y+130, 40, 40),
-            motstånd: new Hitbox("matnigsmotstånd", this.x+30, this.y+200, 30, 80),
-            drosslar: new Hitbox("paralleldrosslar", this.x+10, this.y+300, 70, 60)
+            matnigsmotstånd: new Hitbox("matnigsmotstånd", this.x+30, this.y+200, 30, 80),
+            paralleldrosslar: new Hitbox("paralleldrosslar", this.x+10, this.y+300, 70, 60)
         }
     }
 
@@ -32,6 +32,17 @@ class Matning {
         for (const name in this.hitboxes) {
             const hitbox = this.hitboxes[name];
             hitbox.Debug()
+        }
+    }
+
+    ShowInfo() {
+        for (const name in this.hitboxes) {
+            const hitbox = this.hitboxes[name];
+            if(hitbox.hover) {
+                console.log("Clicked " + name)
+                let element = document.getElementById(name + "-modal")
+                element.hidden = !element.hidden 
+            }
         }
     }
 
@@ -90,7 +101,7 @@ class Matning {
         let w = 10*scale
         let h = 80*scale
 
-        this._DrawHover("motstånd", color(122, 52, 202))
+        this._DrawHover("matnigsmotstånd", color(122, 52, 202))
         rect(x, y, w, h)
         this._ResetStroke()
 
@@ -110,7 +121,7 @@ class Matning {
         let w = 20*scale
         let h = 40*scale
 
-        this._DrawHover("drosslar", color(122, 52, 202))
+        this._DrawHover("paralleldrosslar", color(122, 52, 202))
         fill(0)
         rect(x, y, w, h)
         fill(255)
